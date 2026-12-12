@@ -21,6 +21,7 @@ public class BroadcasterSubscriptionsTest
                   "gifter_id": "",
                   "gifter_login": "",
                   "gifter_name": "",
+                  "is_free_trial": false,
                   "is_gift": false,
                   "tier": "1000",
                   "plan_name": "Channel Subscription (broadcaster)",
@@ -42,6 +43,7 @@ public class BroadcasterSubscriptionsTest
         var subscription = Assert.Single(response.Data);
         Assert.Null(subscription.GifterId);
         Assert.Empty(subscription.GifterName);
+        Assert.False(subscription.IsFreeTrial);
         Assert.False(subscription.IsGift);
     }
 
@@ -58,6 +60,7 @@ public class BroadcasterSubscriptionsTest
                   "gifter_id": "12826",
                   "gifter_login": "twitch",
                   "gifter_name": "Twitch",
+                  "is_free_trial": true,
                   "is_gift": true,
                   "tier": "1000",
                   "plan_name": "Channel Subscription (twitchdev)",
@@ -83,5 +86,6 @@ public class BroadcasterSubscriptionsTest
         var subscription = Assert.Single(response.Data);
         Assert.Equal(12826, subscription.GifterId);
         Assert.Equal("Twitch", subscription.GifterDisplayName);
+        Assert.True(subscription.IsFreeTrial);
     }
 }
