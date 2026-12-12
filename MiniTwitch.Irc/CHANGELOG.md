@@ -1,5 +1,10 @@
 # MiniTwitch.Irc changelog
 
+## Unreleased
+### Minor changes
+- Added `ISubNotice.IsFreeTrial` for free trial subscription notices
+***
+
 ## 3.1.0
 ### Minor changes
 - Added modiversary usernotice support (#222)

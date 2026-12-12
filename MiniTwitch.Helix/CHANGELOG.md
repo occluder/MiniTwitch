@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### Minor Changes
+- Added `CreateCustomPowerUp`, `UpdateCustomPowerUp`, and `DeleteCustomPowerUp` endpoints
+- Added the `onlyManageableRewards` parameter to `GetCustomPowerUp`
+- Added `IsFreeTrial` to `BroadcasterSubscriptions` and `UserSubscription` responses
+
 ### Fixes
 - `GetAdSchedule` and `SnoozeNextAd` now deserialize the documented Unix timestamps (seconds) to `DateTime?`
 - `GetEventSubSubscriptions` now treats `condition` as a JSON object, and exposes `is_batching_enabled` and conduit transports

@@ -23,6 +23,7 @@ public class BroadcasterSubscriptions : PaginableResponse<BroadcasterSubscriptio
        long UserId,
         [property: JsonPropertyName("user_name")] string UserDisplayName,
         [property: JsonPropertyName("user_login")] string Username,
-        [property: JsonConverter(typeof(OptionalLongConverter))] long? GifterId
+        [property: JsonConverter(typeof(OptionalLongConverter))] long? GifterId,
+        bool IsFreeTrial
     );
 }
