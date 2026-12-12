@@ -58,6 +58,7 @@ public class TagLengthTests
         { "msg-param-sender-count", (int)Tags.MsgParamSenderCount },
         { "msg-param-sub-plan-name", (int)Tags.MsgParamSubPlanName },
         { "msg-param-streak-months", (int)Tags.MsgParamStreakMonths },
+        { "msg-param-is-free-trial", (int)Tags.MsgParamIsFreeTrial },
         { "msg-param-mass-gift-count", (int)Tags.MsgParamMassGiftCount },
         { "msg-param-community-gift-id", (int)Tags.MsgParamCommunityGiftId },
         { "msg-param-cumulative-months", (int)Tags.MsgParamCumulativeMonths },

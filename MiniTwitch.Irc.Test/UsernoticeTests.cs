@@ -49,6 +49,7 @@ public class UsernoticeTests
 
         ISubNotice sub = usernotice;
         Assert.Equal("a965a60c-1421-4878-b317-85f32b3637bc", sub.Id);
+        Assert.False(sub.IsFreeTrial);
         Assert.Equal(string.Empty, sub.Emotes);
         Assert.Equal(string.Empty, sub.Flags);
         Assert.Equal(SubPlan.Tier1, sub.SubPlan);
@@ -70,6 +71,7 @@ public class UsernoticeTests
 
         ISubNotice sub = usernotice;
         Assert.Equal("401d17b8-363a-4f63-85c8-cd5996fbd4e0", sub.Id);
+        Assert.False(sub.IsFreeTrial);
         Assert.Equal(string.Empty, sub.Emotes);
         Assert.Equal(string.Empty, sub.Flags);
         Assert.Equal(SubPlan.Tier1, sub.SubPlan);
@@ -83,6 +85,27 @@ public class UsernoticeTests
     }
 
     [Fact]
+    public void FreeTrial_Sub_USERNOTICE()
+    {
+        string raw = "@badge-info=;badges=;color=#FF0000;display-name=SleepyHeadszZ;emotes=;flags=;id=a965a60c-1421-4878-b317-85f32b3637bc;login=sleepyheadszz;mod=0;msg-id=sub;msg-param-cumulative-months=1;msg-param-is-free-trial=true;msg-param-months=0;msg-param-should-share-streak=0;msg-param-sub-plan-name=Channel\\sSubscription\\s(mandeow);msg-param-sub-plan=1000;room-id=128856353;subscriber=1;system-msg=SleepyHeadszZ\\ssubscribed\\sat\\sTier\\s1.;tmi-sent-ts=1678860387524;user-id=183889438;user-type= :tmi.twitch.tv USERNOTICE #mande";
+        var usernotice = Usernotice.Construct(raw);
+        Assert.Equal(UsernoticeType.Sub, usernotice.MsgId);
+
+        ISubNotice sub = usernotice;
+        Assert.True(sub.IsFreeTrial);
+    }
+
+    [Fact]
+    public void FreeTrial_False_USERNOTICE()
+    {
+        string raw = "@badge-info=;badges=;color=#FF0000;display-name=SleepyHeadszZ;emotes=;flags=;id=a965a60c-1421-4878-b317-85f32b3637bc;login=sleepyheadszz;mod=0;msg-id=sub;msg-param-cumulative-months=1;msg-param-is-free-trial=false;msg-param-months=0;msg-param-should-share-streak=0;msg-param-sub-plan-name=Channel\\sSubscription\\s(mandeow);msg-param-sub-plan=1000;room-id=128856353;subscriber=1;system-msg=SleepyHeadszZ\\ssubscribed\\sat\\sTier\\s1.;tmi-sent-ts=1678860387524;user-id=183889438;user-type= :tmi.twitch.tv USERNOTICE #mande";
+        var usernotice = Usernotice.Construct(raw);
+
+        ISubNotice sub = usernotice;
+        Assert.False(sub.IsFreeTrial);
+    }
+
+    [Fact]
     public void Resub_USERNOTICE()
     {
         string raw = "@badge-info=subscriber/14;badges=subscriber/12,sub-gifter/5;color=#FFB735;display-name=LordGrox;emotes=;flags=;id=b59b84a2-ae2a-437b-81c2-d049f71448d7;login=lordgrox;mod=0;msg-id=resub;msg-param-cumulative-months=14;msg-param-months=0;msg-param-multimonth-duration=0;msg-param-multimonth-tenure=0;msg-param-should-share-streak=0;msg-param-sub-plan-name=Channel\\sSubscription\\s(mandeow);msg-param-sub-plan=1000;msg-param-was-gifted=false;room-id=128856353;subscriber=1;system-msg=LordGrox\\ssubscribed\\sat\\sTier\\s1.\\sThey've\\ssubscribed\\sfor\\s14\\smonths!;tmi-sent-ts=1678873250647;user-id=38584526;user-type= :tmi.twitch.tv USERNOTICE #mande :obama: good day mande and chat, I hope everyone has a banger day. (silence) witch: Aint no way lil bro (bong)";
@@ -91,6 +114,7 @@ public class UsernoticeTests
 
         ISubNotice sub = usernotice;
         Assert.Equal("b59b84a2-ae2a-437b-81c2-d049f71448d7", sub.Id);
+        Assert.False(sub.IsFreeTrial);
         Assert.Equal(string.Empty, sub.Emotes);
         Assert.Equal(string.Empty, sub.Flags);
         Assert.Equal(SubPlan.Tier1, sub.SubPlan);

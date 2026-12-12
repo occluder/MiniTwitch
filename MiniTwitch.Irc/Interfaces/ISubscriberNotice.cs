@@ -9,6 +9,10 @@ namespace MiniTwitch.Irc.Interfaces;
 public interface ISubNotice : IUsernotice
 {
     /// <summary>
+    /// Whether the notice is for the start of a free trial subscription
+    /// </summary>
+    bool IsFreeTrial { get; }
+    /// <summary>
     /// Emote sets in the resubscription message
     /// <para><see cref="string.Empty"/> if there are none, or if the user is a first time sub</para>
     /// </summary>
