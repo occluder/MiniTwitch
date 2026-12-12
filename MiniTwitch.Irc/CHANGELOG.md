@@ -1,7 +1,9 @@
 # MiniTwitch.Irc changelog
 
-## Unreleased
+## 4.0.0
+This release marks the removal of .NET 8 and .NET 9 as target frameworks, as both versions are out-of-support by now. .NET 11 is now targeted.
 ### Minor changes
+- Added support for GIF message tags (`Privmsg.Gifs` and `MessageGif`)
 - Added `ISubNotice.IsFreeTrial` for free trial subscription notices
 ***
 
