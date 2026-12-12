@@ -1,5 +1,11 @@
 # MiniTwitch.PubSub Changelog
 
+## 4.0.0
+This release marks the removal of .NET 8 and .NET 9 as target frameworks, as both versions are out-of-support by now. .NET 11 is now targeted.
+### Fixes
+- Fixed the package title being set to `MiniTwitch.Irc` instead of `MiniTwitch.PubSub`
+***
+
 ## 3.0.0
 - Target frameworks updated to include .NET 10
 ### Minor changes
