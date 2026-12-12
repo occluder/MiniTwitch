@@ -16,7 +16,7 @@
     <PackageReleaseNotes>Changelog available at: https://github.com/occluder/MiniTwitch/blob/master/MiniTwitch.PubSub/CHANGELOG.md</PackageReleaseNotes>
     <RepositoryUrl>https://github.com/occluder/MiniTwitch</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
-    <license>MIT</license>
+    <PackageLicenseFile>LICENSE</PackageLicenseFile>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <PackageIcon>icon256.png</PackageIcon>
   </PropertyGroup>
