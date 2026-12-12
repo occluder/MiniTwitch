@@ -143,10 +143,23 @@ public class HelixWrapper
         string? id = null,
         CancellationToken cancellationToken = default)
     {
+        return GetCustomPowerUp(id, false, cancellationToken);
+    }
+
+    ///<summary>
+    ///<see href="https://dev.twitch.tv/docs/api/reference/#get-custom-power-up">API Reference</see>
+    ///<para>Note: <see cref="UserId"/> is automatically supplied as broadcaster_id</para>
+    ///</summary>
+    public Task<HelixResult<CustomPowerUp>> GetCustomPowerUp(
+        string? id,
+        bool onlyManageableRewards,
+        CancellationToken cancellationToken = default)
+    {
         HelixEndpoint endpoint = Endpoints.GetCustomPowerUp;
         RequestData request = new RequestData(_baseUrl, endpoint)
             .AddParam(QueryParams.BroadcasterId, this.UserId)
-            .AddParam(QueryParams.Id, id);
+            .AddParam(QueryParams.Id, id)
+            .AddParam(QueryParams.OnlyManageableRewards, onlyManageableRewards);
 
         return HelixResultFactory.Create<CustomPowerUp>(Client, request, endpoint, cancellationToken);
     }
@@ -159,12 +172,75 @@ public class HelixWrapper
         IEnumerable<string>? ids = null,
         CancellationToken cancellationToken = default)
     {
+        return GetCustomPowerUp(ids, false, cancellationToken);
+    }
+
+    ///<summary>
+    ///<see href="https://dev.twitch.tv/docs/api/reference/#get-custom-power-up">API Reference</see>
+    ///<para>Note: <see cref="UserId"/> is automatically supplied as broadcaster_id</para>
+    ///</summary>
+    public Task<HelixResult<CustomPowerUp>> GetCustomPowerUp(
+        IEnumerable<string>? ids,
+        bool onlyManageableRewards,
+        CancellationToken cancellationToken = default)
+    {
         HelixEndpoint endpoint = Endpoints.GetCustomPowerUp;
         RequestData request = new RequestData(_baseUrl, endpoint)
             .AddParam(QueryParams.BroadcasterId, this.UserId)
-            .AddMultiParam(QueryParams.Id, ids);
+            .AddMultiParam(QueryParams.Id, ids)
+            .AddParam(QueryParams.OnlyManageableRewards, onlyManageableRewards);
 
         return HelixResultFactory.Create<CustomPowerUp>(Client, request, endpoint, cancellationToken);
+    }
+
+    ///<summary>
+    ///<see href="https://dev.twitch.tv/docs/api/reference/#create-custom-power-up">API Reference</see>
+    ///<para>Note: <see cref="UserId"/> is automatically supplied as broadcaster_id</para>
+    ///</summary>
+    public Task<HelixResult<CustomPowerUp>> CreateCustomPowerUp(
+        NewCustomPowerUp body,
+        CancellationToken cancellationToken = default)
+    {
+        HelixEndpoint endpoint = Endpoints.CreateCustomPowerUp;
+        RequestData request = new RequestData(_baseUrl, endpoint)
+            .AddParam(QueryParams.BroadcasterId, this.UserId);
+
+        request.Body = body;
+        return HelixResultFactory.Create<CustomPowerUp>(Client, request, endpoint, cancellationToken);
+    }
+
+    ///<summary>
+    ///<see href="https://dev.twitch.tv/docs/api/reference/#update-custom-power-up">API Reference</see>
+    ///<para>Note: <see cref="UserId"/> is automatically supplied as broadcaster_id</para>
+    ///</summary>
+    public Task<HelixResult<CustomPowerUp>> UpdateCustomPowerUp(
+        string id,
+        UpdatedCustomPowerUp body,
+        CancellationToken cancellationToken = default)
+    {
+        HelixEndpoint endpoint = Endpoints.UpdateCustomPowerUp;
+        RequestData request = new RequestData(_baseUrl, endpoint)
+            .AddParam(QueryParams.BroadcasterId, this.UserId)
+            .AddParam(QueryParams.Id, id);
+
+        request.Body = body;
+        return HelixResultFactory.Create<CustomPowerUp>(Client, request, endpoint, cancellationToken);
+    }
+
+    ///<summary>
+    ///<see href="https://dev.twitch.tv/docs/api/reference/#delete-custom-power-up">API Reference</see>
+    ///<para>Note: <see cref="UserId"/> is automatically supplied as broadcaster_id</para>
+    ///</summary>
+    public Task<HelixResult> DeleteCustomPowerUp(
+        string id,
+        CancellationToken cancellationToken = default)
+    {
+        HelixEndpoint endpoint = Endpoints.DeleteCustomPowerUp;
+        RequestData request = new RequestData(_baseUrl, endpoint)
+            .AddParam(QueryParams.BroadcasterId, this.UserId)
+            .AddParam(QueryParams.Id, id);
+
+        return HelixResultFactory.Create(Client, request, endpoint, cancellationToken);
     }
 
     ///<summary>

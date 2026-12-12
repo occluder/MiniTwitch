@@ -9,4 +9,12 @@ public class EndpointsTest
     {
         Assert.Equal(HttpMethod.Patch, Endpoints.UpdateChannelGuestStarSettings.Method);
     }
+
+    [Fact]
+    public void CustomPowerUpEndpoints_UseExpectedMethods()
+    {
+        Assert.Equal(HttpMethod.Post, Endpoints.CreateCustomPowerUp.Method);
+        Assert.Equal(HttpMethod.Patch, Endpoints.UpdateCustomPowerUp.Method);
+        Assert.Equal(HttpMethod.Delete, Endpoints.DeleteCustomPowerUp.Method);
+    }
 }
