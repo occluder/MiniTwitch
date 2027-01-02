@@ -32,7 +32,10 @@ public partial struct AutomodMessageHold
     public partial HeldMessage Message { get; }
     /// <summary>The category of the message</summary>
     public partial string Category { get; }
-    /// <summary>The level of severity. Measured between 1 to 4</summary>
+    /// <summary>
+    /// The level of severity, from 1 to 4, where 1 is the most severe.
+    /// Is 0 if the message was held for another reason, such as a blocked term
+    /// </summary>
     public partial int Level { get; }
     /// <summary>The timestamp of when automod saved the message</summary>
     [JsonPropertyName("held_at")]

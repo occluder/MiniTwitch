@@ -12,12 +12,13 @@ public partial struct ChannelCharityCampaignStop
     /// <summary>An ID that identifies the charity campaign</summary>
     public partial string Id { get; }
     /// <summary>An ID that identifies the broadcaster that ran the campaign</summary>
+    [JsonPropertyName("broadcaster_user_id")]
     public partial long BroadcasterId { get; }
     /// <summary>The broadcaster's login name</summary>
-    [JsonPropertyName("broadcaster_login"), Intern]
+    [JsonPropertyName("broadcaster_user_login"), Intern]
     public partial string BroadcasterUsername { get; }
     /// <summary>The broadcaster's display name</summary>
-    [JsonPropertyName("broadcaster_name"), Intern]
+    [JsonPropertyName("broadcaster_user_name"), Intern]
     public partial string BroadcasterDisplayName { get; }
     /// <summary>The charity's name</summary>
     [Intern]

@@ -5,7 +5,7 @@ namespace MiniTwitch.EventSub.Models;
 
 /// <summary>
 /// A user is notified if a message in the automod queue has its status changed.
-/// Only public blocked terms trigger notifications, not private ones
+/// Only public blocked terms and blocked links trigger notifications, not private ones
 /// </summary>
 [EventSubEvent("automod.message.update", "2")]
 public partial struct AutomodMessageUpdateV2
@@ -40,20 +40,20 @@ public partial struct AutomodMessageUpdateV2
     public partial string MessageId { get; }
     /// <summary>The body of the message</summary>
     public partial HeldMessage Message { get; }
-    /// <summary>The message's status. Possible values: <c>approved</c>, <c>denied</c>, <c>expired</c></summary>
+    /// <summary>The message's status. Possible values: <c>approved</c>, <c>denied</c></summary>
     [Intern]
     public partial string Status { get; }
     /// <summary>The timestamp of when automod saved the message</summary>
     public partial DateTimeOffset HeldAt { get; }
     /// <summary>
     /// The reason why the message was caught. Possible values:
-    /// <c>automod</c>, <c>blocked_term</c>
+    /// <c>automod</c>, <c>blocked_term</c>, <c>blocked_link</c>, <c>unknown</c>
     /// </summary>
     [Intern]
     public partial string Reason { get; }
     /// <summary>If the message was caught by automod, this will be populated</summary>
     public partial AutomodInfo? Automod { get; }
-    /// <summary>If the message was caught due to a blocked term, this will be populated</summary>
+    /// <summary>If the message was caught due to a blocked term or blocked link, this will be populated</summary>
     public partial BlockedTermInfo? BlockedTerm { get; }
 
     /// <summary>If the message was caught due to a blocked term, this will be populated</summary>

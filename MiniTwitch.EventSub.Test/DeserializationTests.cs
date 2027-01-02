@@ -826,6 +826,24 @@ public class DeserializationTests
         Assert.Equal("Cooler_User", msg.BroadcasterDisplayName);
         Assert.Equal("1000", msg.Tier);
         Assert.False(msg.IsGift);
+        Assert.False(msg.IsFreeTrial);
+    }
+
+    [Fact]
+    public void ChannelSubscribe_V1_FreeTrial()
+    {
+        var json = Encoding.UTF8.GetBytes(Payloads.ChannelSubscribeV1FreeTrialJson);
+        var msg = new ChannelSubscribe(json.AsMemory());
+
+        Assert.Equal(1234, msg.UserId);
+        Assert.Equal("cool_user", msg.Username);
+        Assert.Equal("Cool_User", msg.UserDisplayName);
+        Assert.Equal(1337, msg.BroadcasterId);
+        Assert.Equal("cooler_user", msg.BroadcasterUsername);
+        Assert.Equal("Cooler_User", msg.BroadcasterDisplayName);
+        Assert.Equal("1000", msg.Tier);
+        Assert.False(msg.IsGift);
+        Assert.True(msg.IsFreeTrial);
     }
 
     [Fact]
@@ -842,6 +860,7 @@ public class DeserializationTests
         Assert.Equal("Streamer", msg.BroadcasterDisplayName);
         Assert.Equal("3000", msg.Tier);
         Assert.True(msg.IsGift);
+        Assert.False(msg.IsFreeTrial);
     }
 
     [Fact]
@@ -858,6 +877,24 @@ public class DeserializationTests
         Assert.Equal("Cooler_User", msg.BroadcasterDisplayName);
         Assert.Equal("1000", msg.Tier);
         Assert.False(msg.IsGift);
+        Assert.False(msg.IsFreeTrial);
+    }
+
+    [Fact]
+    public void ChannelSubscriptionEnd_V1_FreeTrial()
+    {
+        var json = Encoding.UTF8.GetBytes(Payloads.ChannelSubscriptionEndV1FreeTrialJson);
+        var msg = new ChannelSubscriptionEnd(json.AsMemory());
+
+        Assert.Equal(1234, msg.UserId);
+        Assert.Equal("cool_user", msg.Username);
+        Assert.Equal("Cool_User", msg.UserDisplayName);
+        Assert.Equal(1337, msg.BroadcasterId);
+        Assert.Equal("cooler_user", msg.BroadcasterUsername);
+        Assert.Equal("Cooler_User", msg.BroadcasterDisplayName);
+        Assert.Equal("1000", msg.Tier);
+        Assert.False(msg.IsGift);
+        Assert.True(msg.IsFreeTrial);
     }
 
     [Fact]
@@ -874,6 +911,7 @@ public class DeserializationTests
         Assert.Equal("Streamer", msg.BroadcasterDisplayName);
         Assert.Equal("2000", msg.Tier);
         Assert.True(msg.IsGift);
+        Assert.False(msg.IsFreeTrial);
     }
 
     [Fact]
@@ -1639,7 +1677,9 @@ public class DeserializationTests
         Assert.Equal("4a46e2cf2e2f4d6a9e6", msg.Username);
         Assert.Equal("4a46e2cf2e2f4d6a9e6", msg.UserDisplayName);
         Assert.Equal("active_monitoring", msg.LowTrustStatus);
-        Assert.Equal([100L, 200L], msg.SharedBanChannelIds);
+        var sharedBans = msg.SharedBanChannelIds;
+        Assert.NotNull(sharedBans);
+        Assert.Equal([100L, 200L], sharedBans);
         Assert.Equal(["ban_evader"], msg.Types);
         Assert.Equal("likely", msg.BanEvasionEvaluation);
 
@@ -1671,7 +1711,9 @@ public class DeserializationTests
         Assert.Equal("suspicioususer", msg.Username);
         Assert.Equal("SuspiciousUser", msg.UserDisplayName);
         Assert.Equal("restricted", msg.LowTrustStatus);
-        Assert.Empty(msg.SharedBanChannelIds);
+        var sharedBans = msg.SharedBanChannelIds;
+        Assert.NotNull(sharedBans);
+        Assert.Empty(sharedBans);
         Assert.Equal(["manually_added", "banned_in_shared_channel"], msg.Types);
         Assert.Null(msg.BanEvasionEvaluation);
 
@@ -1700,9 +1742,9 @@ public class DeserializationTests
     }
 
     [Fact]
-    public void ChannelSuspiciousUserUpdate_V1_None()
+    public void ChannelSuspiciousUserUpdate_V1_NoTreatment()
     {
-        var json = Encoding.UTF8.GetBytes(Payloads.ChannelSuspiciousUserUpdateV1NoneJson);
+        var json = Encoding.UTF8.GetBytes(Payloads.ChannelSuspiciousUserUpdateV1NoTreatmentJson);
         var msg = new ChannelSuspiciousUserUpdate(json.AsMemory());
 
         Assert.Equal(42, msg.BroadcasterId);
@@ -1714,7 +1756,7 @@ public class DeserializationTests
         Assert.Equal(44, msg.UserId);
         Assert.Equal("suspicioususer", msg.Username);
         Assert.Equal("SuspiciousUser", msg.UserDisplayName);
-        Assert.Equal("none", msg.LowTrustStatus);
+        Assert.Equal("no_treatment", msg.LowTrustStatus);
     }
 
     [Fact]
@@ -2340,5 +2382,35 @@ public class DeserializationTests
         Assert.Equal("1000", r.Value.SubTier);
         Assert.False(r.Value.IsPrime);
         Assert.False(r.Value.IsGift);
+        Assert.False(r.Value.IsFreeTrial);
+    }
+
+    [Fact]
+    public void ChannelChatNotification_V1_SubFreeTrial()
+    {
+        var json = Encoding.UTF8.GetBytes(Payloads.ChannelChatNotificationV1SubFreeTrialJson);
+        var msg = new ChannelChatNotification(json.AsMemory());
+
+        Assert.Equal("sub", msg.NoticeType);
+
+        var s = msg.Sub;
+        Assert.NotNull(s);
+        Assert.Equal("1000", s.Value.SubTier);
+        Assert.False(s.Value.IsPrime);
+        Assert.Equal(1, s.Value.DurationMonths);
+        Assert.True(s.Value.IsFreeTrial);
+    }
+
+    [Fact]
+    public void ChannelChatNotification_V1_GiftedDropsSummary()
+    {
+        var json = Encoding.UTF8.GetBytes(Payloads.ChannelChatNotificationV1GiftedDropsSummaryJson);
+        var msg = new ChannelChatNotification(json.AsMemory());
+
+        Assert.Equal("gifted_drops_summary", msg.NoticeType);
+
+        var g = msg.GiftedDropsSummary;
+        Assert.NotNull(g);
+        Assert.Equal(5, g.Value.RecipientCount);
     }
 }

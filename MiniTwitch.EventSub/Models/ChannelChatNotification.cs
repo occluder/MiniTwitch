@@ -72,6 +72,8 @@ public partial struct ChannelChatNotification
     public partial WatchStreakNotice? WatchStreak { get; }
     /// <summary>Information about the modiversary event. Null if <c>notice_type</c> is not <c>modiversary</c></summary>
     public partial ModiversaryNotice? Modiversary { get; }
+    /// <summary>Information about the gifted Drops summary event. Null if <c>notice_type</c> is not <c>gifted_drops_summary</c></summary>
+    public partial GiftedDropsSummaryNotice? GiftedDropsSummary { get; }
 
     /// <summary>The broadcaster user ID of the channel the message was sent from. Null when not in a shared chat session</summary>
     [JsonPropertyName("source_broadcaster_user_id")]
@@ -109,6 +111,8 @@ public partial struct ChannelChatNotification
     public partial AnnouncementNotice? SharedChatAnnouncement { get; }
     /// <summary>Information about the <c>shared_chat_modiversary</c> event. Null if <c>notice_type</c> is not <c>shared_chat_modiversary</c></summary>
     public partial ModiversaryNotice? SharedChatModiversary { get; }
+    /// <summary>Information about the <c>shared_chat_gifted_drops_summary</c> event. Null if <c>notice_type</c> is not <c>shared_chat_gifted_drops_summary</c></summary>
+    public partial GiftedDropsSummaryNotice? SharedChatGiftedDropsSummary { get; }
 
     /// <summary>The structured chat message</summary>
     [EventProperty]
@@ -130,6 +134,8 @@ public partial struct ChannelChatNotification
         public partial bool IsPrime { get; }
         /// <summary>The number of months the subscription is for</summary>
         public partial int DurationMonths { get; }
+        /// <summary>Whether the notice is for the start of a free trial</summary>
+        public partial bool IsFreeTrial { get; }
     }
 
     /// <summary>Information about a resubscription</summary>
@@ -158,6 +164,8 @@ public partial struct ChannelChatNotification
         /// <summary>The user login of the subscription gifter. Null if anonymous</summary>
         [JsonPropertyName("gifter_user_login")]
         public partial string? GifterUsername { get; }
+        /// <summary>Whether the notice is for the start of a free trial</summary>
+        public partial bool IsFreeTrial { get; }
     }
 
     /// <summary>Information about a gift subscription</summary>
@@ -207,6 +215,9 @@ public partial struct ChannelChatNotification
         /// <summary>The user name of the user who gifted the subscription. Null if anonymous</summary>
         [JsonPropertyName("gifter_user_name")]
         public partial string? GifterDisplayName { get; }
+        /// <summary>The user login of the user who gifted the subscription. Null if anonymous</summary>
+        [JsonPropertyName("gifter_user_login")]
+        public partial string? GifterUsername { get; }
     }
 
     /// <summary>Information about a Prime paid upgrade</summary>
@@ -221,6 +232,14 @@ public partial struct ChannelChatNotification
     [EventProperty]
     public partial struct PayItForwardNotice
     {
+        /// <summary>The user ID of the user who received the gift subscription. Null if paid forward to the community</summary>
+        public partial long? RecipientUserId { get; }
+        /// <summary>The user name of the user who received the gift subscription. Null if paid forward to the community</summary>
+        [JsonPropertyName("recipient_user_name")]
+        public partial string? RecipientDisplayName { get; }
+        /// <summary>The user login of the user who received the gift subscription. Null if paid forward to the community</summary>
+        [JsonPropertyName("recipient_user_login")]
+        public partial string? RecipientUsername { get; }
         /// <summary>Whether the gift was given anonymously</summary>
         public partial bool GifterIsAnonymous { get; }
         /// <summary>The user ID of the user who gifted the subscription. Null if anonymous</summary>
@@ -261,7 +280,10 @@ public partial struct ChannelChatNotification
     [EventProperty]
     public partial struct AnnouncementNotice
     {
-        /// <summary>Color of the announcement</summary>
+        /// <summary>
+        /// Color of the announcement. Possible values:
+        /// <c>PRIMARY</c>, <c>BLUE</c>, <c>GREEN</c>, <c>ORANGE</c>, <c>PURPLE</c>
+        /// </summary>
         [Intern]
         public partial string Color { get; }
     }
@@ -314,5 +336,13 @@ public partial struct ChannelChatNotification
     {
         /// <summary>The number of months the user has been a moderator in this channel</summary>
         public partial int Months { get; }
+    }
+
+    /// <summary>Information about a gifted Drops summary event</summary>
+    [EventProperty]
+    public partial struct GiftedDropsSummaryNotice
+    {
+        /// <summary>The number of users who received a gifted Drop</summary>
+        public partial int RecipientCount { get; }
     }
 }

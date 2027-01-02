@@ -39,12 +39,15 @@ public partial struct AutomodMessageUpdate
     public partial Guid MessageId { get; }
     /// <summary>The body of the message</summary>
     public partial HeldMessage Message { get; }
-    /// <summary>The level of severity. Measured between 1 to 4</summary>
+    /// <summary>
+    /// The level of severity, from 1 to 4, where 1 is the most severe.
+    /// Is 0 if the message was held for another reason, such as a blocked term
+    /// </summary>
     public partial int Level { get; }
     /// <summary>The category of the message</summary>
     [Intern]
     public partial string Category { get; }
-    /// <summary>The message's status. Possible values: <c>approved</c>, <c>denied</c>, <c>expired</c></summary>
+    /// <summary>The message's status. Possible values: <c>approved</c>, <c>denied</c></summary>
     [Intern]
     public partial string Status { get; }
     /// <summary>The timestamp of when automod saved the message</summary>

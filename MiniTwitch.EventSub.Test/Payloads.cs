@@ -767,7 +767,23 @@ public static class Payloads
         "broadcaster_user_login": "cooler_user",
         "broadcaster_user_name": "Cooler_User",
         "tier": "1000",
-        "is_gift": false
+        "is_gift": false,
+        "is_free_trial": false
+    }
+    """;
+
+    [EventPayload(typeof(ChannelSubscribe))]
+    public const string ChannelSubscribeV1FreeTrialJson = """
+    {
+        "user_id": "1234",
+        "user_login": "cool_user",
+        "user_name": "Cool_User",
+        "broadcaster_user_id": "1337",
+        "broadcaster_user_login": "cooler_user",
+        "broadcaster_user_name": "Cooler_User",
+        "tier": "1000",
+        "is_gift": false,
+        "is_free_trial": true
     }
     """;
 
@@ -781,7 +797,23 @@ public static class Payloads
         "broadcaster_user_login": "cooler_user",
         "broadcaster_user_name": "Cooler_User",
         "tier": "1000",
-        "is_gift": false
+        "is_gift": false,
+        "is_free_trial": false
+    }
+    """;
+
+    [EventPayload(typeof(ChannelSubscriptionEnd))]
+    public const string ChannelSubscriptionEndV1FreeTrialJson = """
+    {
+        "user_id": "1234",
+        "user_login": "cool_user",
+        "user_name": "Cool_User",
+        "broadcaster_user_id": "1337",
+        "broadcaster_user_login": "cooler_user",
+        "broadcaster_user_name": "Cooler_User",
+        "tier": "1000",
+        "is_gift": false,
+        "is_free_trial": true
     }
     """;
 
@@ -1624,7 +1656,8 @@ public static class Payloads
         "broadcaster_user_login": "streamer",
         "broadcaster_user_name": "Streamer",
         "tier": "2000",
-        "is_gift": true
+        "is_gift": true,
+        "is_free_trial": false
     }
     """;
 
@@ -1638,7 +1671,8 @@ public static class Payloads
         "broadcaster_user_login": "streamer",
         "broadcaster_user_name": "Streamer",
         "tier": "3000",
-        "is_gift": true
+        "is_gift": true,
+        "is_free_trial": false
     }
     """;
 
@@ -1959,7 +1993,7 @@ public static class Payloads
     """;
 
     [EventPayload(typeof(ChannelSuspiciousUserUpdate))]
-    public const string ChannelSuspiciousUserUpdateV1NoneJson = """
+    public const string ChannelSuspiciousUserUpdateV1NoTreatmentJson = """
     {
         "broadcaster_user_id": "42",
         "broadcaster_user_login": "broadcaster",
@@ -1970,7 +2004,7 @@ public static class Payloads
         "user_id": "44",
         "user_login": "suspicioususer",
         "user_name": "SuspiciousUser",
-        "low_trust_status": "none"
+        "low_trust_status": "no_treatment"
     }
     """;
 
@@ -2071,9 +2105,9 @@ public static class Payloads
     public const string ChannelCharityCampaignStartV1Json = """
     {
         "id": "123-abc-456-def",
-        "broadcaster_id": "123456",
-        "broadcaster_name": "SunnySideUp",
-        "broadcaster_login": "sunnysideup",
+        "broadcaster_user_id": "123456",
+        "broadcaster_user_name": "SunnySideUp",
+        "broadcaster_user_login": "sunnysideup",
         "charity_name": "Example name",
         "charity_description": "Example description",
         "charity_logo": "https://abc.cloudfront.net/ppgf/1000/100.png",
@@ -2096,9 +2130,9 @@ public static class Payloads
     public const string ChannelCharityCampaignProgressV1Json = """
     {
         "id": "123-abc-456-def",
-        "broadcaster_id": "123456",
-        "broadcaster_name": "SunnySideUp",
-        "broadcaster_login": "sunnysideup",
+        "broadcaster_user_id": "123456",
+        "broadcaster_user_name": "SunnySideUp",
+        "broadcaster_user_login": "sunnysideup",
         "charity_name": "Example name",
         "charity_description": "Example description",
         "charity_logo": "https://abc.cloudfront.net/ppgf/1000/100.png",
@@ -2120,9 +2154,9 @@ public static class Payloads
     public const string ChannelCharityCampaignStopV1Json = """
     {
         "id": "123-abc-456-def",
-        "broadcaster_id": "123456",
-        "broadcaster_name": "SunnySideUp",
-        "broadcaster_login": "sunnysideup",
+        "broadcaster_user_id": "123456",
+        "broadcaster_user_name": "SunnySideUp",
+        "broadcaster_user_login": "sunnysideup",
         "charity_name": "Example name",
         "charity_description": "Example description",
         "charity_logo": "https://abc.cloudfront.net/ppgf/1000/100.png",
@@ -2541,7 +2575,61 @@ public static class Payloads
             "duration_months": 0,
             "sub_tier": "1000",
             "is_prime": false,
-            "is_gift": false
+            "is_gift": false,
+            "is_free_trial": false
+        }
+    }
+    """;
+
+    [EventPayload(typeof(ChannelChatNotification))]
+    public const string ChannelChatNotificationV1SubFreeTrialJson = """
+    {
+        "broadcaster_user_id": "1971641",
+        "broadcaster_user_login": "streamer",
+        "broadcaster_user_name": "streamer",
+        "chatter_user_id": "49912639",
+        "chatter_user_login": "viewer23",
+        "chatter_user_name": "viewer23",
+        "chatter_is_anonymous": false,
+        "color": "",
+        "badges": [],
+        "system_message": "viewer23 subscribed at Tier 1!",
+        "message_id": "d62235c8-47ff-a4f4--84e8-5a29a65a9c03",
+        "message": {
+            "text": "",
+            "fragments": []
+        },
+        "notice_type": "sub",
+        "sub": {
+            "sub_tier": "1000",
+            "is_prime": false,
+            "duration_months": 1,
+            "is_free_trial": true
+        }
+    }
+    """;
+
+    [EventPayload(typeof(ChannelChatNotification))]
+    public const string ChannelChatNotificationV1GiftedDropsSummaryJson = """
+    {
+        "broadcaster_user_id": "1971641",
+        "broadcaster_user_login": "streamer",
+        "broadcaster_user_name": "streamer",
+        "chatter_user_id": "49912639",
+        "chatter_user_login": "viewer23",
+        "chatter_user_name": "viewer23",
+        "chatter_is_anonymous": false,
+        "color": "",
+        "badges": [],
+        "system_message": "viewer23 gifted 5 Drops to the community!",
+        "message_id": "d62235c8-47ff-a4f4--84e8-5a29a65a9c03",
+        "message": {
+            "text": "",
+            "fragments": []
+        },
+        "notice_type": "gifted_drops_summary",
+        "gifted_drops_summary": {
+            "recipient_count": 5
         }
     }
     """;

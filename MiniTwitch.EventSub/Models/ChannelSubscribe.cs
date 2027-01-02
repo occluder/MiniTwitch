@@ -34,4 +34,6 @@ public partial struct ChannelSubscribe
     public partial string Tier { get; }
     /// <summary>Whether the subscription is a gift</summary>
     public partial bool IsGift { get; }
+    /// <summary>Whether the subscription starts as a free trial</summary>
+    public partial bool IsFreeTrial { get; }
 }

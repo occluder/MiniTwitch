@@ -37,7 +37,10 @@ public partial struct ChannelSubscriptionGift
     public partial string BroadcasterDisplayName { get; }
     /// <summary>The number of subscriptions in the subscription gift</summary>
     public partial int Total { get; }
-    /// <summary>The tier of subscriptions in the subscription gift</summary>
+    /// <summary>
+    /// The tier of subscriptions in the subscription gift.
+    /// Possible values: <c>1000</c>, <c>2000</c>, <c>3000</c>
+    /// </summary>
     public partial string Tier { get; }
     /// <summary>
     /// The number of subscriptions gifted by this user in the channel.

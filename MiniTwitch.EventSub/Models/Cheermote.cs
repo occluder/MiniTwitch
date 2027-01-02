@@ -16,6 +16,6 @@ public partial struct Cheermote
     public partial string Prefix { get; }
     /// <summary>The amount of Bits cheered</summary>
     public partial int Bits { get; }
-    /// <summary>The tier level of the cheermote</summary>
+    /// <summary>The minimum number of Bits for the Cheermote tier that the cheer reached</summary>
     public partial int Tier { get; }
 }

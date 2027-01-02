@@ -37,7 +37,7 @@ public partial struct ChannelSuspiciousUserUpdate
     public partial string UserDisplayName { get; }
     /// <summary>
     /// The status set for the suspicious user.
-    /// Possible values: <c>none</c>, <c>active_monitoring</c>, <c>restricted</c>
+    /// Possible values: <c>active_monitoring</c>, <c>restricted</c>, <c>no_treatment</c>
     /// </summary>
     [Intern]
     public partial string LowTrustStatus { get; }

@@ -26,7 +26,10 @@ public partial struct ChannelSubscriptionMessage
     /// <summary>The broadcaster display name</summary>
     [JsonPropertyName("broadcaster_user_name"), Intern]
     public partial string BroadcasterDisplayName { get; }
-    /// <summary>The tier of the user's subscription</summary>
+    /// <summary>
+    /// The tier of the user's subscription.
+    /// Possible values: <c>1000</c>, <c>2000</c>, <c>3000</c>
+    /// </summary>
     public partial string Tier { get; }
     /// <summary>An object that contains the resubscription message and emote information</summary>
     public partial SubMessage Message { get; }

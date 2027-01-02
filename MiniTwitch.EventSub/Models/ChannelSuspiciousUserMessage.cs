@@ -28,12 +28,12 @@ public partial struct ChannelSuspiciousUserMessage
     public partial string UserDisplayName { get; }
     /// <summary>
     /// The status set for the suspicious user.
-    /// Possible values: <c>none</c>, <c>active_monitoring</c>, <c>restricted</c>
+    /// Possible values: <c>active_monitoring</c>, <c>restricted</c>
     /// </summary>
     [Intern]
     public partial string LowTrustStatus { get; }
-    /// <summary>A list of channel IDs where the suspicious user is also banned</summary>
-    public partial long[] SharedBanChannelIds { get; }
+    /// <summary>A list of channel IDs where the suspicious user is also banned. Null if the user isn't banned in any of them</summary>
+    public partial long[]? SharedBanChannelIds { get; }
     /// <summary>
     /// User types (if any) that apply to the suspicious user.
     /// Possible values: <c>manually_added</c>, <c>ban_evader</c>, <c>banned_in_shared_channel</c>

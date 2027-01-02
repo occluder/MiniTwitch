@@ -41,7 +41,7 @@ public partial struct ChannelHypeTrainProgress
     /// <summary>The time when the Hype Train expires</summary>
     public partial DateTimeOffset ExpiresAt { get; }
     /// <summary>
-    /// The type of the Hype Train. Possible values: <c>treasure</c>, <c>golden_kappa</c>, <c>regular</c>
+    /// The type of the Hype Train. Possible values: <c>treasure</c>, <c>golden_kappa</c>, <c>regular</c>, <c>mythic</c>
     /// </summary>
     [Intern]
     public partial string Type { get; }

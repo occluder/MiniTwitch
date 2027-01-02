@@ -5,7 +5,7 @@ namespace MiniTwitch.EventSub.Models;
 
 /// <summary>
 /// A user is notified if a message was caught by automod for review.
-/// Only public blocked terms trigger notifications, not private ones
+/// Only public blocked terms and blocked links trigger notifications, not private ones
 /// </summary>
 [EventSubEvent("automod.message.hold", "2")]
 public partial struct AutomodMessageHoldV2
@@ -35,12 +35,12 @@ public partial struct AutomodMessageHoldV2
     public partial HeldMessage Message { get; }
     /// <summary>
     /// The reason the message was held. Possible values:
-    /// <c>automod</c>, <c>blocked_term</c>
+    /// <c>automod</c>, <c>blocked_term</c>, <c>blocked_link</c>, <c>unknown</c>
     /// </summary>
     public partial string Reason { get; }
     /// <summary>If the message was caught by automod, this will be populated</summary>
     public partial AutomodInfo? Automod { get; }
-    /// <summary>If the message was caught due to a blocked term, this will be populated</summary>
+    /// <summary>If the message was caught due to a blocked term or blocked link, this will be populated</summary>
     [JsonPropertyName("blocked_term")]
     public partial BlockedTermInfo? BlockedTerm { get; }
     /// <summary>The timestamp of when automod saved the message</summary>
