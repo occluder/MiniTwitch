@@ -40,6 +40,24 @@ internal static class Endpoints
         Route = "/bits/custom_power_ups",
     };
 
+    public static readonly HelixEndpoint CreateCustomPowerUp = new()
+    {
+        Method = HttpMethod.Post,
+        Route = "/bits/custom_power_ups",
+    };
+
+    public static readonly HelixEndpoint UpdateCustomPowerUp = new()
+    {
+        Method = HttpMethod.Patch,
+        Route = "/bits/custom_power_ups",
+    };
+
+    public static readonly HelixEndpoint DeleteCustomPowerUp = new()
+    {
+        Method = HttpMethod.Delete,
+        Route = "/bits/custom_power_ups",
+    };
+
     public static readonly HelixEndpoint GetExtensionTransactions = new()
     {
         Method = HttpMethod.Get,
@@ -378,7 +396,7 @@ internal static class Endpoints
 
     public static readonly HelixEndpoint UpdateChannelGuestStarSettings = new()
     {
-        Method = HttpMethod.Put,
+        Method = HttpMethod.Patch,
         Route = "/guest_star/channel_settings",
     };
 

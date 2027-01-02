@@ -54,6 +54,8 @@ public readonly struct Usernotice : IGiftSubNoticeIntro, IAnnouncementNotice, IP
     /// <inheritdoc/>
     public int CumulativeMonths { get; init; }
     /// <inheritdoc/>
+    public bool IsFreeTrial { get; init; }
+    /// <inheritdoc/>
     public int Months { get; init; }
     /// <inheritdoc/>
     public int ModerationMonths => this.Months;
@@ -129,6 +131,7 @@ public readonly struct Usernotice : IGiftSubNoticeIntro, IAnnouncementNotice, IP
         string gifterUsername = string.Empty;
         string gifterDisplayName = string.Empty;
         int cumulativeMonths = 0;
+        bool isFreeTrial = false;
         int months = 0;
         int monthStreak = 0;
         int giftedMonths = 0;
@@ -357,6 +360,11 @@ public readonly struct Usernotice : IGiftSubNoticeIntro, IAnnouncementNotice, IP
                     monthStreak = TagHelper.GetInt(tagValue);
                     break;
 
+                //msg-param-is-free-trial
+                case (int)Tags.MsgParamIsFreeTrial when tagKey.SequenceEqual("msg-param-is-free-trial"u8):
+                    isFreeTrial = TagHelper.GetBool(tagValue, nonBinary: true);
+                    break;
+
                 //msg-param-mass-gift-count
                 case (int)Tags.MsgParamMassGiftCount when tagKey.SequenceEqual("msg-param-mass-gift-count"u8):
                     giftCount = TagHelper.GetInt(tagValue);
@@ -524,6 +532,7 @@ public readonly struct Usernotice : IGiftSubNoticeIntro, IAnnouncementNotice, IP
         this.GifterUsername = gifterUsername;
         this.GifterDisplayName = gifterDisplayName;
         this.CumulativeMonths = cumulativeMonths;
+        this.IsFreeTrial = isFreeTrial;
         this.Months = months;
         this.MonthStreak = monthStreak;
         this.GiftedMonths = giftedMonths;

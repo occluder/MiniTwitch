@@ -10,6 +10,7 @@ public class UserSubscription : BaseResponse<UserSubscription.Info>
         [property: JsonPropertyName("broadcaster_name")] string BroadcasterName,
         [property: JsonPropertyName("broadcaster_login")] string BroadcasterLogin,
         bool IsGift,
-        string Tier
+        string Tier,
+        bool IsFreeTrial
     );
 }

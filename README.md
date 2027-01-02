@@ -1,6 +1,6 @@
 # About
 
-MiniTwitch is a collection of Twitch libraries for .NET 8.0+ with the goal of providing convenient asynchronous APIs for Twitch services while caring about performance and memory.
+MiniTwitch is a collection of Twitch libraries for .NET 10.0+ with the goal of providing convenient asynchronous APIs for Twitch services while caring about performance and memory.
 
 Irc, PubSub, and Helix are currently implemented and available as NuGet packages.
 

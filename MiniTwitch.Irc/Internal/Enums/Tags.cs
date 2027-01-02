@@ -54,6 +54,7 @@ internal enum Tags
     MsgParamSenderCount = 22, // "msg-param-sender-count"
     MsgParamSubPlanName = 23, // "msg-param-sub-plan-name"
     MsgParamStreakMonths = 23, // "msg-param-streak-months"
+    MsgParamIsFreeTrial = 23, // "msg-param-is-free-trial"
     MsgParamMassGiftCount = 25, // "msg-param-mass-gift-count"
     MsgParamCommunityGiftId = 27, // "msg-param-community-gift-id"
     MsgParamCumulativeMonths = 27, // "msg-param-cumulative-months"
